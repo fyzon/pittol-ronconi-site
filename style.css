@@ -669,3 +669,62 @@ a { color: var(--text); }
 .legal a { color: var(--text); }
 .legal a:hover { color: var(--gold); }
 .legal__back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 24px; font-weight: 600; text-decoration: none; color: var(--gold) !important; }
+
+/* ---------- 20. Animações GSAP (abertura e textos) ----------
+   Só valem quando o JavaScript marca o <html> com .gsap / .gsap-intro
+   (ver o script no <head> do index.html e o arquivo animacoes.js). */
+
+/* Esconde o que o GSAP vai revelar, para não "piscar" antes da animação */
+html.gsap .header,
+html.gsap .hero__content,
+html.gsap .hero__logo-frame { visibility: hidden; }
+
+/* No modo GSAP o logo do hero só flutua (a entrada é feita pelo GSAP) */
+html.gsap .hero__logo { animation: logo-float 7s ease-in-out 2s infinite; }
+
+/* Máscaras de linha do SplitText: as palavras sobem "de trás" da linha */
+.split-line { padding-bottom: .08em; margin-bottom: -.08em; }
+
+/* Abertura (tela cheia com o logo) */
+.intro { display: none; }
+html.gsap-intro .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  cursor: pointer;
+  background:
+    radial-gradient(600px 420px at 50% 45%, rgba(201, 164, 92, .12), transparent 70%),
+    var(--bg);
+}
+html.gsap-intro body { overflow: hidden; }
+
+.intro__inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.intro__logo { width: clamp(150px, 38vw, 220px); height: auto; margin-bottom: 22px; }
+.intro__name {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(2rem, 8vw, 3.4rem);
+  letter-spacing: -.01em;
+  color: var(--text);
+  line-height: 1.1;
+}
+.intro__line {
+  display: block;
+  width: 96px;
+  height: 2px;
+  margin: 18px 0 14px;
+  background: var(--gold);
+  transform-origin: center;
+}
+.intro__tag {
+  margin: 0;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--gold);
+}

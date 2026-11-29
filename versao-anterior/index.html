@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- VERSÃO ANTERIOR (sem animações GSAP), guardada para comparação. Endereço: /versao-anterior/ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ============================================================
+       SEO LOCAL
+       Edite título, descrição e palavras-chave conforme necessário.
+       ============================================================ -->
+  <title>Pittol Ronconi Contabilidade | Contabilidade em Santa Teresa – ES</title>
+  <meta name="description" content="Escritório de contabilidade no Centro de Santa Teresa – ES. Abertura de empresas, MEI, Simples Nacional, folha de pagamento e Imposto de Renda. Faça já seu orçamento!">
+  <meta name="keywords" content="contabilidade em Santa Teresa ES, contador Santa Teresa, abrir empresa Santa Teresa, escritório de contabilidade Santa Teresa, contador MEI Santa Teresa, imposto de renda Santa Teresa">
+  <meta name="author" content="Pittol Ronconi Contabilidade">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#0E0F11">
+  <!-- [EDITAR] Endereço atual (GitHub Pages). Troque quando tiver domínio próprio -->
+  <link rel="canonical" href="https://fyzon.github.io/pittol-ronconi-site/">
+
+  <!-- Open Graph (aparência ao compartilhar no WhatsApp, Facebook etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Pittol Ronconi Contabilidade">
+  <meta property="og:title" content="Pittol Ronconi Contabilidade | Santa Teresa – ES">
+  <meta property="og:description" content="Sua contabilidade em dia, sem dor de cabeça. Atendimento próximo para empresas, MEIs e pessoas físicas. Faça já seu orçamento!">
+  <!-- [EDITAR] Endereço atual (GitHub Pages). Troque quando tiver domínio próprio -->
+  <meta property="og:url" content="https://fyzon.github.io/pittol-ronconi-site/">
+  <meta property="og:image" content="https://fyzon.github.io/pittol-ronconi-site/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo Pittol Ronconi Contabilidade">
+
+  <!-- Ícones da aba (gerados a partir do logo, dourado sobre #0E0F11) -->
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+  <!-- Fontes: Fraunces (títulos) + Manrope (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <!-- Marca que o JavaScript está ativo (habilita as animações de entrada) -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Dados estruturados Schema.org (ajudam o Google a mostrar o escritório na busca local) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AccountingService",
+    "name": "Pittol Ronconi Contabilidade",
+    "url": "https://fyzon.github.io/pittol-ronconi-site/",
+    "logo": "https://fyzon.github.io/pittol-ronconi-site/assets/logo-512.png",
+    "image": "https://fyzon.github.io/pittol-ronconi-site/assets/og-image.jpg",
+    "telephone": "+55-27-3259-1857",
+    "email": "gbbolonha@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "R. Ricardo Pasolini, 63, Torre B, 1º andar, Sala 104",
+      "addressLocality": "Santa Teresa",
+      "addressRegion": "ES",
+      "addressCountry": "BR"
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Santa Teresa" },
+      { "@type": "State", "name": "Espírito Santo" }
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+55-27-99988-4683",
+      "contactType": "customer service",
+      "availableLanguage": "Portuguese"
+    },
+    "sameAs": ["https://www.instagram.com/pittol_ronconi_contabilidade/"]
+  }
+  </script>
+</head>
+<body>
+  <!-- Link de acessibilidade: permite pular direto para o conteúdo pelo teclado -->
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ============================================================
+       1. HEADER FIXO
+       ============================================================ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <!-- Logo: símbolo pequeno (assets/logo-dourado.svg) + nome em texto -->
+      <a href="#inicio" class="brand" aria-label="Pittol Ronconi Contabilidade – voltar ao início">
+        <img src="../assets/logo-dourado.svg" alt="Logo Pittol Ronconi Contabilidade" class="brand__symbol" width="40" height="40">
+        <span class="brand__text">
+          <span class="brand__name">Pittol Ronconi</span>
+          <span class="brand__tag">Contabilidade</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Menu principal">
+        <ul class="nav__list">
+          <li><a href="#inicio" class="nav__link">Início</a></li>
+          <li><a href="#servicos" class="nav__link">Serviços</a></li>
+          <li><a href="#sobre" class="nav__link">Sobre</a></li>
+          <li><a href="#como-funciona" class="nav__link">Como funciona</a></li>
+          <li><a href="#contato" class="nav__link">Contato</a></li>
+        </ul>
+        <a href="#contato" class="btn btn--gold nav__cta">Solicitar orçamento</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ============================================================
+         2. HERO
+         ============================================================ -->
+    <section class="hero" id="inicio">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow">Contabilidade em Santa Teresa – ES</p>
+          <h1 class="hero__title">Sua contabilidade em dia, <em>sem dor de cabeça</em></h1>
+          <p class="hero__subtitle">
+            Atendimento próximo e atencioso para empresas, MEIs e pessoas físicas da região.
+            Aqui você fala com quem cuida das suas contas — e é chamado pelo nome.
+          </p>
+          <div class="hero__actions">
+            <a href="https://wa.me/5527999884683?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento."
+               class="btn btn--whatsapp btn--lg" target="_blank" rel="noopener">
+              <i data-lucide="message-circle" aria-hidden="true"></i> Falar no WhatsApp
+            </a>
+            <a href="#servicos" class="btn btn--outline btn--lg">Ver serviços</a>
+          </div>
+          <p class="hero__brand-call"><i data-lucide="sparkles" aria-hidden="true"></i> Faça já seu orçamento!</p>
+        </div>
+
+        <div class="hero__visual">
+          <!-- Logo em destaque dentro da "moldura" circular com brilho dourado.
+               Arquivo: assets/logo-dourado.svg (vetor). Outras versões em assets/: logo-original.svg, logo-original-fundo-branco.svg, logo-branco.svg -->
+          <div class="hero__logo-frame">
+            <img src="../assets/logo-dourado.svg" alt="Logo Pittol Ronconi Contabilidade" class="hero__logo"
+                 width="1000" height="1000" fetchpriority="high">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. FAIXA DE CONFIANÇA
+         ============================================================ -->
+    <section class="trust" aria-label="Diferenciais do escritório">
+      <div class="container trust__grid">
+        <div class="trust__item reveal">
+          <i data-lucide="user-check" aria-hidden="true"></i>
+          <div><strong>Atendimento personalizado</strong><span>Você fala direto com quem cuida da sua conta</span></div>
+        </div>
+        <div class="trust__item reveal">
+          <i data-lucide="map-pin" aria-hidden="true"></i>
+          <div><strong>No Centro de Santa Teresa</strong><span>Escritório de portas abertas para você</span></div>
+        </div>
+        <div class="trust__item reveal">
+          <i data-lucide="calendar-check" aria-hidden="true"></i>
+          <div><strong>Prazos fiscais em dia</strong><span>Obrigações acompanhadas de perto</span></div>
+        </div>
+        <div class="trust__item reveal">
+          <i data-lucide="message-square-text" aria-hidden="true"></i>
+          <div><strong>Suporte pelo WhatsApp</strong><span>Tire dúvidas de forma rápida e prática</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. SERVIÇOS
+         Para adicionar um serviço, copie um bloco <article class="card">.
+         Ícones: https://lucide.dev/icons (use o nome em data-lucide)
+         ============================================================ -->
+    <section class="section" id="servicos">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Serviços</p>
+          <h2 class="section__title">Tudo o que sua <span class="accent">empresa</span> e você precisam</h2>
+          <p class="section__lead">Da abertura do CNPJ à declaração do Imposto de Renda, cuidamos da parte burocrática para você focar no que importa.</p>
+        </header>
+
+        <div class="cards">
+          <article class="card reveal">
+            <span class="card__icon"><i data-lucide="building-2" aria-hidden="true"></i></span>
+            <h3 class="card__title">Abertura, alteração e encerramento de empresas</h3>
+            <p class="card__text">Cuidamos de todo o processo junto aos órgãos, do contrato social ao CNPJ, com orientação em cada etapa.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card__icon"><i data-lucide="briefcase" aria-hidden="true"></i></span>
+            <h3 class="card__title">Contabilidade para MEI, Simples Nacional e Lucro Presumido</h3>
+            <p class="card__text">Escolha do regime mais adequado e contabilidade completa, mês a mês, de acordo com o porte do seu negócio.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card__icon"><i data-lucide="users" aria-hidden="true"></i></span>
+            <h3 class="card__title">Departamento pessoal e folha de pagamento</h3>
+            <p class="card__text">Admissões, demissões, férias, 13º, eSocial e folha de pagamento calculados com cuidado e no prazo.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card__icon"><i data-lucide="file-spreadsheet" aria-hidden="true"></i></span>
+            <h3 class="card__title">Escrituração fiscal e apuração de impostos</h3>
+            <p class="card__text">Apuração correta dos tributos e entrega das obrigações acessórias, evitando multas e surpresas.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card__icon"><i data-lucide="file-text" aria-hidden="true"></i></span>
+            <h3 class="card__title">Declaração de Imposto de Renda (pessoa física)</h3>
+            <p class="card__text">Declaração feita com atenção aos detalhes, buscando as deduções a que você tem direito.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card__icon"><i data-lucide="scale" aria-hidden="true"></i></span>
+            <h3 class="card__title">Planejamento tributário e Reforma Tributária</h3>
+            <p class="card__text">Análise para pagar somente o necessário, dentro da lei, e preparação da sua empresa para as novas regras.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card__icon"><i data-lucide="badge-check" aria-hidden="true"></i></span>
+            <h3 class="card__title">Certidões, alvarás e regularização</h3>
+            <p class="card__text">Emissão de certidões, licenças e alvarás, e regularização de pendências fiscais e cadastrais.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card__icon"><i data-lucide="chart-line" aria-hidden="true"></i></span>
+            <h3 class="card__title">Consultoria e orientação financeira</h3>
+            <p class="card__text">Conversas francas sobre os números do seu negócio para apoiar decisões com mais segurança.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. SOBRE O ESCRITÓRIO
+         ============================================================ -->
+    <section class="section section--alt" id="sobre">
+      <div class="container about">
+        <!-- [EDITAR] Troque o bloco abaixo por uma foto real:
+             <img src="equipe.webp" alt="Equipe da Pittol Ronconi Contabilidade" loading="lazy" width="600" height="480"> -->
+        <figure class="about__photo reveal">
+          <div class="photo-placeholder">
+            <i data-lucide="image" aria-hidden="true"></i>
+            <span>[INSERIR FOTO DA EQUIPE OU DA FACHADA]</span>
+          </div>
+        </figure>
+
+        <div class="about__content reveal">
+          <p class="eyebrow">Sobre o escritório</p>
+          <h2 class="section__title">Contabilidade feita com <span class="accent">proximidade</span></h2>
+          <!-- [EDITAR] Substitua os parágrafos abaixo pela história real do escritório -->
+          <p>[EDITAR] Conte aqui a história do escritório: quem fundou, como começou e o que motivou a criação da Pittol Ronconi Contabilidade em Santa Teresa.</p>
+          <p>[EDITAR] Fale sobre a forma de trabalhar: atendimento próximo, conversa clara, sem "contabilês", e o compromisso de conhecer cada cliente pelo nome.</p>
+          <ul class="values">
+            <li><i data-lucide="shield-check" aria-hidden="true"></i> <span><strong>Seriedade</strong> — [EDITAR] breve descrição do valor</span></li>
+            <li><i data-lucide="handshake" aria-hidden="true"></i> <span><strong>Confiança</strong> — [EDITAR] breve descrição do valor</span></li>
+            <li><i data-lucide="heart-handshake" aria-hidden="true"></i> <span><strong>Proximidade</strong> — [EDITAR] breve descrição do valor</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. COMO FUNCIONA
+         ============================================================ -->
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Como funciona</p>
+          <h2 class="section__title"><span class="accent">Simples</span>, do primeiro contato em diante</h2>
+        </header>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num">1</span>
+            <h3 class="step__title">Contato</h3>
+            <p>Chame no WhatsApp, ligue ou preencha o formulário. Respondemos o quanto antes.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">2</span>
+            <h3 class="step__title">Diagnóstico gratuito</h3>
+            <p>Entendemos a sua situação e o que você precisa, sem compromisso.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">3</span>
+            <h3 class="step__title">Proposta</h3>
+            <p>Você recebe uma proposta clara, com os serviços e valores definidos.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">4</span>
+            <h3 class="step__title">Sua contabilidade em dia</h3>
+            <p>A gente cuida da rotina e você acompanha tudo com tranquilidade.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7. PARA QUEM ATENDEMOS
+         ============================================================ -->
+    <section class="section section--navy" aria-labelledby="publico-titulo">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow eyebrow--light">Para quem atendemos</p>
+          <h2 class="section__title" id="publico-titulo">Do pequeno empreendedor ao <span class="accent">produtor rural</span></h2>
+        </header>
+        <ul class="audience">
+          <li class="audience__item reveal"><i data-lucide="store" aria-hidden="true"></i> MEI</li>
+          <li class="audience__item reveal"><i data-lucide="building" aria-hidden="true"></i> Pequenas e médias empresas</li>
+          <li class="audience__item reveal"><i data-lucide="stethoscope" aria-hidden="true"></i> Profissionais liberais</li>
+          <li class="audience__item reveal"><i data-lucide="tractor" aria-hidden="true"></i> Produtores rurais</li>
+          <li class="audience__item reveal"><i data-lucide="user" aria-hidden="true"></i> Pessoas físicas</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         8. DEPOIMENTOS
+         [INSERIR DEPOIMENTOS REAIS DE CLIENTES]
+         Use somente depoimentos reais e autorizados pelos clientes.
+         Para cada depoimento, preencha um bloco <figure class="testimonial">.
+         ============================================================ -->
+    <section class="section section--alt" id="depoimentos">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Depoimentos</p>
+          <h2 class="section__title">O que dizem nossos <span class="accent">clientes</span></h2>
+        </header>
+        <div class="testimonials">
+          <figure class="testimonial reveal">
+            <i data-lucide="quote" aria-hidden="true"></i>
+            <blockquote>[INSERIR DEPOIMENTOS REAIS DE CLIENTES]</blockquote>
+            <figcaption><strong>[Nome do cliente]</strong><span>[Empresa ou cidade]</span></figcaption>
+          </figure>
+          <figure class="testimonial reveal">
+            <i data-lucide="quote" aria-hidden="true"></i>
+            <blockquote>[INSERIR DEPOIMENTOS REAIS DE CLIENTES]</blockquote>
+            <figcaption><strong>[Nome do cliente]</strong><span>[Empresa ou cidade]</span></figcaption>
+          </figure>
+          <figure class="testimonial reveal">
+            <i data-lucide="quote" aria-hidden="true"></i>
+            <blockquote>[INSERIR DEPOIMENTOS REAIS DE CLIENTES]</blockquote>
+            <figcaption><strong>[Nome do cliente]</strong><span>[Empresa ou cidade]</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         9. PERGUNTAS FREQUENTES (acordeão)
+         Usa <details>/<summary>: funciona com teclado e sem JavaScript.
+         ============================================================ -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <header class="section__head reveal">
+          <p class="eyebrow">Perguntas frequentes</p>
+          <h2 class="section__title">Tire suas <span class="accent">dúvidas</span></h2>
+        </header>
+        <div class="faq">
+          <details class="faq__item reveal">
+            <summary>Quanto custa a contabilidade da minha empresa?</summary>
+            <p>O valor depende do tipo de empresa, do regime tributário, da quantidade de funcionários e do volume de movimentação. Por isso fazemos um diagnóstico gratuito e enviamos uma proposta sob medida. Chame no WhatsApp e faça já seu orçamento!</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Vocês atendem MEI?</summary>
+            <p>Sim. Ajudamos o MEI com a abertura, a emissão de guias, a declaração anual e a orientação quando o faturamento cresce e chega a hora de mudar de enquadramento.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Como faço para trocar de contador?</summary>
+            <p>É mais simples do que parece. Depois de fechada a proposta, nós entramos em contato com o contador anterior para a transferência dos documentos e cuidamos da transição para que nada fique para trás.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Atendem empresas de outras cidades?</summary>
+            <p>[EDITAR] Sim. Grande parte do trabalho pode ser feita a distância, com envio de documentos digitais e atendimento pelo WhatsApp, telefone e e-mail. Consulte-nos sobre a sua cidade.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Fazem declaração de Imposto de Renda?</summary>
+            <p>Sim, fazemos a declaração de Imposto de Renda de pessoa física. Entre em contato com antecedência para organizarmos seus documentos com calma, antes do fim do prazo.</p>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Quais documentos preciso para abrir uma empresa?</summary>
+            <p>Em geral, documentos pessoais dos sócios, comprovante de endereço e informações sobre a atividade da empresa. No primeiro contato passamos a lista completa para o seu caso.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         10. CONTATO / ORÇAMENTO
+         ============================================================ -->
+    <section class="section section--alt" id="contato">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Contato</p>
+          <h2 class="section__title">Faça já seu <span class="accent">orçamento</span>!</h2>
+          <p class="section__lead">Preencha o formulário e sua mensagem será enviada pelo WhatsApp. Se preferir, use um dos contatos ao lado.</p>
+        </header>
+
+        <div class="contact">
+          <!-- Formulário: ao enviar, abre o WhatsApp com a mensagem pronta (veja script.js) -->
+          <form class="form reveal" id="quoteForm" novalidate>
+            <div class="form__field">
+              <label for="nome">Nome <span aria-hidden="true">*</span></label>
+              <input type="text" id="nome" name="nome" autocomplete="name" required>
+              <small class="form__error" id="nome-erro" aria-live="polite"></small>
+            </div>
+            <div class="form__row">
+              <div class="form__field">
+                <label for="telefone">Telefone / WhatsApp <span aria-hidden="true">*</span></label>
+                <input type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="(27) 90000-0000" required>
+                <small class="form__error" id="telefone-erro" aria-live="polite"></small>
+              </div>
+              <div class="form__field">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" autocomplete="email">
+                <small class="form__error" id="email-erro" aria-live="polite"></small>
+              </div>
+            </div>
+            <div class="form__field">
+              <label for="tipo">Tipo de cliente <span aria-hidden="true">*</span></label>
+              <select id="tipo" name="tipo" required>
+                <option value="">Selecione…</option>
+                <option>MEI</option>
+                <option>Empresa</option>
+                <option>Pessoa física</option>
+                <option>Abrir empresa</option>
+              </select>
+              <small class="form__error" id="tipo-erro" aria-live="polite"></small>
+            </div>
+            <div class="form__field">
+              <label for="mensagem">Mensagem</label>
+              <textarea id="mensagem" name="mensagem" rows="4" placeholder="Conte brevemente como podemos ajudar"></textarea>
+            </div>
+            <button type="submit" class="btn btn--gold btn--lg btn--block">
+              <i data-lucide="send" aria-hidden="true"></i> Enviar pelo WhatsApp
+            </button>
+            <p class="form__note">Ao enviar, você concorda com a nossa <a href="politica-de-privacidade.html">Política de Privacidade</a>. Seus dados são usados apenas para responder ao seu contato.</p>
+          </form>
+
+          <!-- Informações de contato + mapa -->
+          <div class="contact__info reveal">
+            <ul class="contact__list">
+              <li>
+                <span class="contact__icon"><i data-lucide="phone" aria-hidden="true"></i></span>
+                <div><small>Telefone</small><a href="tel:+552732591857">(27) 3259-1857</a></div>
+              </li>
+              <li>
+                <span class="contact__icon contact__icon--green"><i data-lucide="message-circle" aria-hidden="true"></i></span>
+                <div><small>WhatsApp</small><a href="https://wa.me/5527999884683?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">(27) 99988-4683</a></div>
+              </li>
+              <li>
+                <span class="contact__icon"><i data-lucide="mail" aria-hidden="true"></i></span>
+                <div><small>E-mail</small><a href="mailto:gbbolonha@gmail.com">gbbolonha@gmail.com</a></div>
+              </li>
+              <li>
+                <span class="contact__icon"><i data-lucide="map-pin" aria-hidden="true"></i></span>
+                <div><small>Endereço</small>
+                  <a href="https://www.google.com/maps/search/?api=1&query=R.+Ricardo+Pasolini,+63,+Centro,+Santa+Teresa+-+ES" target="_blank" rel="noopener">
+                    R. Ricardo Pasolini, 63, Torre B, 1º andar, Sala 104 – Centro, Santa Teresa – ES
+                  </a>
+                </div>
+              </li>
+              <li>
+                <span class="contact__icon"><i data-lucide="clock" aria-hidden="true"></i></span>
+                <div><small>Horário de atendimento</small><span>[EDITAR] Segunda a sexta, das 8h às 18h</span></div>
+              </li>
+            </ul>
+            <div class="map">
+              <iframe
+                title="Mapa com a localização da Pittol Ronconi Contabilidade em Santa Teresa – ES"
+                src="https://www.google.com/maps?q=R.%20Ricardo%20Pasolini%2C%2063%2C%20Centro%2C%20Santa%20Teresa%20-%20ES&output=embed"
+                loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       11. RODAPÉ
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#inicio" class="footer__logo" aria-label="Pittol Ronconi Contabilidade – voltar ao início">
+          <img src="../assets/logo-dourado.svg" alt="Logo Pittol Ronconi Contabilidade" width="120" height="120" loading="lazy">
+        </a>
+        <p>Contabilidade próxima e confiável para empresas, MEIs e pessoas físicas de Santa Teresa e região.</p>
+        <a href="https://www.instagram.com/pittol_ronconi_contabilidade/" class="footer__social" target="_blank" rel="noopener" aria-label="Instagram @pittol_ronconi_contabilidade">
+          <i data-lucide="instagram" aria-hidden="true"></i> @pittol_ronconi_contabilidade
+        </a>
+      </div>
+
+      <nav aria-label="Links rápidos">
+        <h3 class="footer__title">Links rápidos</h3>
+        <ul class="footer__links">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#faq">Perguntas frequentes</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h3 class="footer__title">Contato</h3>
+        <ul class="footer__links">
+          <li><a href="tel:+552732591857">(27) 3259-1857</a></li>
+          <li><a href="https://wa.me/5527999884683" target="_blank" rel="noopener">WhatsApp (27) 99988-4683</a></li>
+          <li><a href="mailto:gbbolonha@gmail.com">gbbolonha@gmail.com</a></li>
+          <li>R. Ricardo Pasolini, 63, Torre B, 1º andar, Sala 104 – Centro, Santa Teresa – ES</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© 2026 Pittol Ronconi Contabilidade · CRC/ES [INSERIR Nº CRC]</p>
+      <a href="politica-de-privacidade.html">Política de Privacidade</a>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante do WhatsApp (aparece em todas as telas) -->
+  <a href="https://wa.me/5527999884683?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento."
+     class="whatsapp-float" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.38 4 15c0 2.12.56 4.18 1.62 6L4 29l8.2-1.6A12.07 12.07 0 0 0 16.04 27C22.66 27 28 21.62 28 15S22.66 3 16.04 3Zm0 21.8c-1.8 0-3.56-.48-5.1-1.4l-.36-.22-4.86.95.98-4.72-.24-.38A9.72 9.72 0 0 1 6.3 15c0-5.38 4.37-9.76 9.74-9.76 5.36 0 9.72 4.38 9.72 9.76s-4.36 9.8-9.72 9.8Zm5.34-7.3c-.3-.14-1.74-.86-2-.96-.28-.1-.48-.14-.68.15-.2.3-.78.96-.96 1.16-.17.2-.35.22-.64.08-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.45.13-.6.13-.13.3-.34.44-.51.15-.17.2-.3.3-.49.1-.2.05-.37-.02-.51-.08-.15-.68-1.63-.93-2.24-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.51.07-.78.37-.27.3-1.02 1-1.02 2.44 0 1.43 1.05 2.82 1.2 3.02.14.2 2.06 3.15 5 4.42.7.3 1.25.48 1.67.62.7.22 1.34.19 1.85.12.56-.08 1.74-.71 1.99-1.4.24-.68.24-1.27.17-1.4-.07-.12-.27-.2-.57-.34Z"/></svg>
+  </a>
+
+  <!-- Aviso de cookies / LGPD -->
+  <div class="cookie" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
+    <p>Usamos cookies essenciais para o funcionamento do site e o mapa do Google para mostrar nossa localização. Saiba mais na nossa <a href="politica-de-privacidade.html">Política de Privacidade</a>.</p>
+    <button class="btn btn--gold" id="cookieAccept" type="button">Entendi</button>
+  </div>
+
+  <!-- Ícones Lucide (versão fixa) -->
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

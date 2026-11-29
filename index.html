@@ -42,8 +42,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
-  <!-- Marca que o JavaScript está ativo (habilita as animações de entrada) -->
-  <script>document.documentElement.classList.add('js');</script>
+  <!-- Marca que o JavaScript está ativo e prepara as animações GSAP.
+       - .gsap        → animações de texto ativas (desligadas para quem prefere menos movimento)
+       - .gsap-intro  → mostra a abertura com o logo (só na 1ª visita de cada sessão)
+       Se o GSAP não carregar em 4s, a página aparece normalmente, sem animação. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      d.classList.add('gsap');
+      var visto = false;
+      try { visto = sessionStorage.getItem('pr_intro') === '1'; } catch (e) {}
+      if (!visto) d.classList.add('gsap-intro');
+      setTimeout(function () { if (!window.gsap) d.classList.remove('gsap', 'gsap-intro'); }, 4000);
+    })();
+  </script>
 
   <!-- Dados estruturados Schema.org (ajudam o Google a mostrar o escritório na busca local) -->
   <script type="application/ld+json">
@@ -80,6 +94,17 @@
 <body>
   <!-- Link de acessibilidade: permite pular direto para o conteúdo pelo teclado -->
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Abertura animada (GSAP): logo, nome e cidade surgem e a cortina sobe.
+       Clique ou qualquer tecla pula a abertura. Controlada por animacoes.js -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__inner">
+      <img src="assets/logo-dourado.svg" alt="" class="intro__logo" width="1000" height="1000">
+      <p class="intro__name">Pittol Ronconi</p>
+      <span class="intro__line"></span>
+      <p class="intro__tag">Contabilidade em Santa Teresa – ES</p>
+    </div>
+  </div>
 
   <!-- ============================================================
        1. HEADER FIXO
@@ -532,6 +557,11 @@
 
   <!-- Ícones Lucide (versão fixa) -->
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <!-- GSAP + plugins (versão fixa): animações de texto -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="animacoes.js" defer></script>
 </body>
 </html>
