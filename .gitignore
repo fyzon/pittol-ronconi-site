@@ -1,0 +1,6 @@
+# Configuração local do ambiente de visualização (não faz parte do site)
+.claude/
+
+# Arquivos do sistema
+Thumbs.db
+.DS_Store
