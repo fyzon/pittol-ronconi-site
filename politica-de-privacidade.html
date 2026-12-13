@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,23 +10,50 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=3">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3" data-light="assets/favicon.svg?v=3" data-dark="assets/favicon-escuro.svg?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=3" data-light="assets/favicon-32.png?v=3" data-dark="assets/favicon-escuro-32.png?v=4">
   <link rel="stylesheet" href="style.css">
+  <!-- Aplica o tema salvo (ou o do sistema) antes de a página aparecer. Ver index.html -->
+  <script>
+    (function () {
+      var d = document.documentElement, tema = null;
+      d.classList.add('js');
+      try { tema = localStorage.getItem('pr_tema'); } catch (e) {}
+      if (tema !== 'light' && tema !== 'dark') {
+        tema = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      d.setAttribute('data-theme', tema);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', tema === 'dark' ? '#0E0F11' : '#FFFFFF');
+      var icones = document.querySelectorAll('link[data-dark]');
+      for (var i = 0; i < icones.length; i++) icones[i].setAttribute('href', icones[i].getAttribute(tema === 'dark' ? 'data-dark' : 'data-light'));
+    })();
+  </script>
+  <script src="script.js" defer></script>
 </head>
 <body>
   <!-- [EDITAR] Este é um modelo de política. Revise o texto com atenção
        (de preferência com apoio jurídico) antes de publicar. -->
-  <header class="header is-scrolled">
+  <header class="header header--simple is-scrolled" id="header">
     <div class="container header__inner">
       <a href="index.html" class="brand" aria-label="Pittol Ronconi Contabilidade – página inicial">
-        <img src="assets/logo-original.svg" alt="Logo Pittol Ronconi Contabilidade" class="brand__symbol" width="40" height="40">
+        <img src="assets/logo-original.svg" alt="Logo Pittol Ronconi Contabilidade" class="brand__symbol logo-claro" width="40" height="40">
+        <img src="assets/logo-dourado.svg" alt="Logo Pittol Ronconi Contabilidade" class="brand__symbol logo-escuro" width="40" height="40">
         <span class="brand__text">
           <span class="brand__name">Pittol Ronconi</span>
           <span class="brand__tag">Contabilidade</span>
         </span>
       </a>
-      <a href="index.html#contato" class="btn btn--gold">Solicitar orçamento</a>
+      <div class="header__actions">
+        <a href="index.html#contato" class="btn btn--primary">Solicitar orçamento</a>
+        <button class="theme-toggle" type="button" aria-label="Ativar modo escuro" data-theme-toggle>
+          <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <g class="theme-toggle__sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></g>
+            <path class="theme-toggle__moon" d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -45,7 +72,7 @@
       <p>Usamos os dados exclusivamente para responder ao seu contato, elaborar propostas e prestar os serviços contratados. Não vendemos nem compartilhamos seus dados com terceiros para fins de publicidade.</p>
 
       <h2>3. Cookies e serviços de terceiros</h2>
-      <p>O site usa apenas o armazenamento local do navegador para lembrar que você já viu o aviso de cookies. A página também exibe um mapa do Google Maps e fontes do Google Fonts, e os botões de WhatsApp levam ao serviço do WhatsApp; esses serviços têm suas próprias políticas de privacidade.</p>
+      <p>O site usa apenas o armazenamento local do navegador para lembrar que você já viu o aviso de cookies, qual tema (claro ou escuro) você escolheu e, durante a visita, se a animação de abertura e o balão do WhatsApp já foram exibidos. Nenhum desses registros identifica você. A página também exibe um mapa do Google Maps e fontes do Google Fonts, e os botões de WhatsApp levam ao serviço do WhatsApp; esses serviços têm suas próprias políticas de privacidade.</p>
 
       <h2>4. Seus direitos</h2>
       <p>Você pode, a qualquer momento, solicitar acesso, correção ou exclusão dos seus dados pessoais, entrando em contato pelos canais abaixo.</p>

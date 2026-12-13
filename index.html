@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,6 +13,8 @@
   <meta name="keywords" content="contabilidade em Santa Teresa ES, contador Santa Teresa, abrir empresa Santa Teresa, escritório de contabilidade Santa Teresa, contador MEI Santa Teresa, imposto de renda Santa Teresa">
   <meta name="author" content="Pittol Ronconi Contabilidade">
   <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="light dark">
+  <!-- Cor da barra do navegador no celular (o script abaixo troca conforme o tema) -->
   <meta name="theme-color" content="#FFFFFF">
   <!-- [EDITAR] Endereço atual (GitHub Pages). Troque quando tiver domínio próprio -->
   <link rel="canonical" href="https://fyzon.github.io/pittol-ronconi-site/">
@@ -30,26 +32,43 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Logo Pittol Ronconi Contabilidade">
 
-  <!-- Ícones da aba (logo original, modelo claro). O ?v=3 força o navegador a baixar a versão nova -->
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=3">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=3">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
+  <!-- Ícones da aba. data-light / data-dark: versão de cada tema (trocada pelo script) -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3" data-light="assets/favicon.svg?v=3" data-dark="assets/favicon-escuro.svg?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=3" data-light="assets/favicon-32.png?v=3" data-dark="assets/favicon-escuro-32.png?v=4">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=3" data-light="assets/favicon-192.png?v=3" data-dark="assets/favicon-escuro-192.png?v=4">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3" data-light="assets/apple-touch-icon.png?v=3" data-dark="assets/apple-touch-icon-escuro.png?v=4">
 
-  <!-- Fontes: Fraunces (títulos) + Manrope (texto) -->
+  <!-- Fontes: Fraunces (títulos, com itálico de verdade) + Manrope (texto) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600;1,9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
-  <!-- Marca que o JavaScript está ativo e prepara as animações GSAP.
-       - .gsap        → animações de texto ativas (desligadas para quem prefere menos movimento)
-       - .gsap-intro  → mostra a abertura com o logo (só na 1ª visita de cada sessão)
-       Se o GSAP não carregar em 4s, a página aparece normalmente, sem animação. -->
+
+  <!-- Roda ANTES de a página aparecer:
+       1) Tema: usa a escolha salva (localStorage 'pr_tema'); na 1ª visita segue o sistema.
+          Já troca a cor da barra do navegador e o favicon, sem "piscar" o tema errado.
+       2) Animações: .gsap (ligadas) e .gsap-intro (abertura só na 1ª visita da sessão).
+          Desligadas para quem prefere menos movimento. Se o GSAP não carregar em 4s,
+          a página aparece normalmente. -->
   <script>
     (function () {
       var d = document.documentElement;
       d.classList.add('js');
+
+      var tema = null;
+      try { tema = localStorage.getItem('pr_tema'); } catch (e) {}
+      if (tema !== 'light' && tema !== 'dark') {
+        tema = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      d.setAttribute('data-theme', tema);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', tema === 'dark' ? '#0E0F11' : '#FFFFFF');
+      var icones = document.querySelectorAll('link[data-dark]');
+      for (var i = 0; i < icones.length; i++) {
+        icones[i].setAttribute('href', icones[i].getAttribute(tema === 'dark' ? 'data-dark' : 'data-light'));
+      }
+
       if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       d.classList.add('gsap');
       var visto = false;
@@ -95,32 +114,36 @@
   <!-- Link de acessibilidade: permite pular direto para o conteúdo pelo teclado -->
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- Abertura animada (GSAP): logo, nome e cidade surgem e a cortina sobe.
-       Clique ou qualquer tecla pula a abertura. Controlada por animacoes.js -->
+  <!-- Barra fina de progresso de leitura (CSS scroll-driven animation) -->
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- Abertura curta (até 1,2s): o logo surge e a página é revelada.
+       Só na 1ª visita da sessão. Clique ou qualquer tecla pula. Controlada por animacoes.js
+       Os logos com .logo-claro / .logo-escuro aparecem conforme o tema (ver style.css). -->
   <div class="intro" id="intro" aria-hidden="true">
     <div class="intro__inner">
-      <img src="assets/logo-original.svg" alt="" class="intro__logo" width="1000" height="1000">
-      <p class="intro__name">Pittol Ronconi</p>
-      <span class="intro__line"></span>
-      <p class="intro__tag">Contabilidade em Santa Teresa – ES</p>
+      <img src="assets/logo-original.svg" alt="" class="intro__logo logo-claro" width="1000" height="1000">
+      <img src="assets/logo-dourado.svg" alt="" class="intro__logo logo-escuro" width="1000" height="1000">
     </div>
   </div>
 
   <!-- ============================================================
        1. HEADER FIXO
+       Encolhe e ganha fundo com desfoque ao rolar; esconde ao rolar
+       para baixo e reaparece ao rolar para cima (script.js).
        ============================================================ -->
   <header class="header" id="header">
     <div class="container header__inner">
-      <!-- Logo: símbolo pequeno (assets/logo-original.svg) + nome em texto -->
       <a href="#inicio" class="brand" aria-label="Pittol Ronconi Contabilidade – voltar ao início">
-        <img src="assets/logo-original.svg" alt="Logo Pittol Ronconi Contabilidade" class="brand__symbol" width="40" height="40">
+        <img src="assets/logo-original.svg" alt="Logo Pittol Ronconi Contabilidade" class="brand__symbol logo-claro" width="40" height="40">
+        <img src="assets/logo-dourado.svg" alt="Logo Pittol Ronconi Contabilidade" class="brand__symbol logo-escuro" width="40" height="40">
         <span class="brand__text">
           <span class="brand__name">Pittol Ronconi</span>
           <span class="brand__tag">Contabilidade</span>
         </span>
       </a>
 
-      <nav class="nav" id="nav" aria-label="Menu principal">
+      <nav class="nav" id="nav" aria-label="Menu principal" data-lenis-prevent>
         <ul class="nav__list">
           <li><a href="#inicio" class="nav__link">Início</a></li>
           <li><a href="#servicos" class="nav__link">Serviços</a></li>
@@ -128,12 +151,30 @@
           <li><a href="#como-funciona" class="nav__link">Como funciona</a></li>
           <li><a href="#contato" class="nav__link">Contato</a></li>
         </ul>
-        <a href="#contato" class="btn btn--gold nav__cta">Solicitar orçamento</a>
+        <a href="#contato" class="btn btn--primary nav__cta magnetic">Solicitar orçamento</a>
+        <!-- Botão de tema: no computador fica ao lado do "Solicitar orçamento";
+             no celular aparece como uma linha dentro do menu -->
+        <button class="theme-toggle theme-toggle--nav" type="button" aria-label="Ativar modo escuro" data-theme-toggle>
+          <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <g class="theme-toggle__sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></g>
+            <path class="theme-toggle__moon" d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/>
+          </svg>
+          <span class="theme-toggle__text" data-theme-label>Modo escuro</span>
+        </button>
       </nav>
 
-      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="header__tools">
+        <!-- Botão de tema sempre visível no header do celular -->
+        <button class="theme-toggle" type="button" aria-label="Ativar modo escuro" data-theme-toggle>
+          <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <g class="theme-toggle__sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></g>
+            <path class="theme-toggle__moon" d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/>
+          </svg>
+        </button>
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -153,20 +194,22 @@
           </p>
           <div class="hero__actions">
             <a href="https://wa.me/5527999884683?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento."
-               class="btn btn--whatsapp btn--lg" target="_blank" rel="noopener">
+               class="btn btn--whatsapp btn--lg magnetic" target="_blank" rel="noopener">
               <i data-lucide="message-circle" aria-hidden="true"></i> Falar no WhatsApp
             </a>
-            <a href="#servicos" class="btn btn--outline btn--lg">Ver serviços</a>
+            <a href="#servicos" class="btn btn--outline btn--lg magnetic">Ver serviços</a>
           </div>
           <p class="hero__brand-call"><i data-lucide="sparkles" aria-hidden="true"></i> Faça já seu orçamento!</p>
         </div>
 
         <div class="hero__visual">
-          <!-- Logo em destaque dentro da "moldura" circular.
-               Arquivo: assets/logo-original.svg (vetor). Outras versões em assets/: logo-dourado.svg, logo-branco.svg, logo-original-fundo-branco.svg -->
+          <!-- Logo em destaque na moldura circular (parallax ao rolar e inclinação 3D com o mouse).
+               Claro: assets/logo-original.svg · Escuro: assets/logo-dourado.svg -->
           <div class="hero__logo-frame">
-            <img src="assets/logo-original.svg" alt="Logo Pittol Ronconi Contabilidade" class="hero__logo"
+            <img src="assets/logo-original.svg" alt="Logo Pittol Ronconi Contabilidade" class="hero__logo logo-claro"
                  width="1000" height="1000" fetchpriority="high">
+            <img src="assets/logo-dourado.svg" alt="Logo Pittol Ronconi Contabilidade" class="hero__logo logo-escuro"
+                 width="1000" height="1000">
           </div>
         </div>
       </div>
@@ -201,7 +244,7 @@
          Para adicionar um serviço, copie um bloco <article class="card">.
          Ícones: https://lucide.dev/icons (use o nome em data-lucide)
          ============================================================ -->
-    <section class="section" id="servicos">
+    <section class="section section--glow" id="servicos">
       <div class="container">
         <header class="section__head reveal">
           <p class="eyebrow">Serviços</p>
@@ -284,7 +327,34 @@
     </section>
 
     <!-- ============================================================
-         6. COMO FUNCIONA
+         6. DESTAQUES EM NÚMEROS (contadores animados)
+         [EDITAR] Para preencher cada número:
+           1) troque o texto [EDITAR] pelo número (ex.: 12);
+           2) coloque o MESMO número em data-count (ex.: data-count="12").
+         Opcional: data-suffix="+" mostra um "+" depois do número.
+         Enquanto data-count estiver vazio, o texto aparece como está, sem animação.
+         ============================================================ -->
+    <section class="stats" aria-label="O escritório em números">
+      <div class="container stats__grid">
+        <div class="stat reveal">
+          <p class="stat__num"><span class="stat__value" data-count="" data-suffix="">[EDITAR]</span></p>
+          <p class="stat__label">anos de experiência</p>
+        </div>
+        <div class="stat reveal">
+          <p class="stat__num"><span class="stat__value" data-count="" data-suffix="">[EDITAR]</span></p>
+          <p class="stat__label">empresas atendidas</p>
+        </div>
+        <div class="stat reveal">
+          <p class="stat__num"><span class="stat__value" data-count="" data-suffix="">[EDITAR]</span></p>
+          <p class="stat__label">declarações de IR</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7. COMO FUNCIONA
+         A linha que liga os 4 passos é desenhada conforme a rolagem
+         (o traçado é calculado em script.js e animado em animacoes.js).
          ============================================================ -->
     <section class="section" id="como-funciona">
       <div class="container">
@@ -292,38 +362,52 @@
           <p class="eyebrow">Como funciona</p>
           <h2 class="section__title"><span class="accent">Simples</span>, do primeiro contato em diante</h2>
         </header>
-        <ol class="steps">
-          <li class="step reveal">
-            <span class="step__num">1</span>
-            <h3 class="step__title">Contato</h3>
-            <p>Chame no WhatsApp, ligue ou preencha o formulário. Respondemos o quanto antes.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step__num">2</span>
-            <h3 class="step__title">Diagnóstico gratuito</h3>
-            <p>Entendemos a sua situação e o que você precisa, sem compromisso.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step__num">3</span>
-            <h3 class="step__title">Proposta</h3>
-            <p>Você recebe uma proposta clara, com os serviços e valores definidos.</p>
-          </li>
-          <li class="step reveal">
-            <span class="step__num">4</span>
-            <h3 class="step__title">Sua contabilidade em dia</h3>
-            <p>A gente cuida da rotina e você acompanha tudo com tranquilidade.</p>
-          </li>
-        </ol>
+        <div class="steps-wrap" id="stepsWrap">
+          <svg class="steps__line" aria-hidden="true" focusable="false">
+            <path class="steps__track" pathLength="1"></path>
+            <path class="steps__draw" pathLength="1"></path>
+          </svg>
+          <ol class="steps">
+            <li class="step reveal">
+              <span class="step__num">1</span>
+              <div class="step__body">
+                <h3 class="step__title">Contato</h3>
+                <p>Chame no WhatsApp, ligue ou preencha o formulário. Respondemos o quanto antes.</p>
+              </div>
+            </li>
+            <li class="step reveal">
+              <span class="step__num">2</span>
+              <div class="step__body">
+                <h3 class="step__title">Diagnóstico gratuito</h3>
+                <p>Entendemos a sua situação e o que você precisa, sem compromisso.</p>
+              </div>
+            </li>
+            <li class="step reveal">
+              <span class="step__num">3</span>
+              <div class="step__body">
+                <h3 class="step__title">Proposta</h3>
+                <p>Você recebe uma proposta clara, com os serviços e valores definidos.</p>
+              </div>
+            </li>
+            <li class="step reveal">
+              <span class="step__num">4</span>
+              <div class="step__body">
+                <h3 class="step__title">Sua contabilidade em dia</h3>
+                <p>A gente cuida da rotina e você acompanha tudo com tranquilidade.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
     <!-- ============================================================
-         7. PARA QUEM ATENDEMOS
+         8. PARA QUEM ATENDEMOS
          ============================================================ -->
-    <section class="section section--navy" aria-labelledby="publico-titulo">
+    <section class="section section--feature" aria-labelledby="publico-titulo">
       <div class="container">
         <header class="section__head reveal">
-          <p class="eyebrow eyebrow--light">Para quem atendemos</p>
+          <p class="eyebrow">Para quem atendemos</p>
           <h2 class="section__title" id="publico-titulo">Do pequeno empreendedor ao <span class="accent">produtor rural</span></h2>
         </header>
         <ul class="audience">
@@ -337,7 +421,7 @@
     </section>
 
     <!-- ============================================================
-         8. DEPOIMENTOS
+         9. DEPOIMENTOS
          [INSERIR DEPOIMENTOS REAIS DE CLIENTES]
          Use somente depoimentos reais e autorizados pelos clientes.
          Para cada depoimento, preencha um bloco <figure class="testimonial">.
@@ -369,8 +453,9 @@
     </section>
 
     <!-- ============================================================
-         9. PERGUNTAS FREQUENTES (acordeão)
+         10. PERGUNTAS FREQUENTES (acordeão)
          Usa <details>/<summary>: funciona com teclado e sem JavaScript.
+         Com JavaScript, a abertura tem altura animada (script.js).
          ============================================================ -->
     <section class="section" id="faq">
       <div class="container container--narrow">
@@ -380,37 +465,37 @@
         </header>
         <div class="faq">
           <details class="faq__item reveal">
-            <summary>Quanto custa a contabilidade da minha empresa?</summary>
-            <p>O valor depende do tipo de empresa, do regime tributário, da quantidade de funcionários e do volume de movimentação. Por isso fazemos um diagnóstico gratuito e enviamos uma proposta sob medida. Chame no WhatsApp e faça já seu orçamento!</p>
+            <summary>Quanto custa a contabilidade da minha empresa?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><div><p>O valor depende do tipo de empresa, do regime tributário, da quantidade de funcionários e do volume de movimentação. Por isso fazemos um diagnóstico gratuito e enviamos uma proposta sob medida. Chame no WhatsApp e faça já seu orçamento!</p></div></div>
           </details>
           <details class="faq__item reveal">
-            <summary>Vocês atendem MEI?</summary>
-            <p>Sim. Ajudamos o MEI com a abertura, a emissão de guias, a declaração anual e a orientação quando o faturamento cresce e chega a hora de mudar de enquadramento.</p>
+            <summary>Vocês atendem MEI?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><div><p>Sim. Ajudamos o MEI com a abertura, a emissão de guias, a declaração anual e a orientação quando o faturamento cresce e chega a hora de mudar de enquadramento.</p></div></div>
           </details>
           <details class="faq__item reveal">
-            <summary>Como faço para trocar de contador?</summary>
-            <p>É mais simples do que parece. Depois de fechada a proposta, nós entramos em contato com o contador anterior para a transferência dos documentos e cuidamos da transição para que nada fique para trás.</p>
+            <summary>Como faço para trocar de contador?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><div><p>É mais simples do que parece. Depois de fechada a proposta, nós entramos em contato com o contador anterior para a transferência dos documentos e cuidamos da transição para que nada fique para trás.</p></div></div>
           </details>
           <details class="faq__item reveal">
-            <summary>Atendem empresas de outras cidades?</summary>
-            <p>[EDITAR] Sim. Grande parte do trabalho pode ser feita a distância, com envio de documentos digitais e atendimento pelo WhatsApp, telefone e e-mail. Consulte-nos sobre a sua cidade.</p>
+            <summary>Atendem empresas de outras cidades?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><div><p>[EDITAR] Sim. Grande parte do trabalho pode ser feita a distância, com envio de documentos digitais e atendimento pelo WhatsApp, telefone e e-mail. Consulte-nos sobre a sua cidade.</p></div></div>
           </details>
           <details class="faq__item reveal">
-            <summary>Fazem declaração de Imposto de Renda?</summary>
-            <p>Sim, fazemos a declaração de Imposto de Renda de pessoa física. Entre em contato com antecedência para organizarmos seus documentos com calma, antes do fim do prazo.</p>
+            <summary>Fazem declaração de Imposto de Renda?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><div><p>Sim, fazemos a declaração de Imposto de Renda de pessoa física. Entre em contato com antecedência para organizarmos seus documentos com calma, antes do fim do prazo.</p></div></div>
           </details>
           <details class="faq__item reveal">
-            <summary>Quais documentos preciso para abrir uma empresa?</summary>
-            <p>Em geral, documentos pessoais dos sócios, comprovante de endereço e informações sobre a atividade da empresa. No primeiro contato passamos a lista completa para o seu caso.</p>
+            <summary>Quais documentos preciso para abrir uma empresa?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__answer"><div><p>Em geral, documentos pessoais dos sócios, comprovante de endereço e informações sobre a atividade da empresa. No primeiro contato passamos a lista completa para o seu caso.</p></div></div>
           </details>
         </div>
       </div>
     </section>
 
     <!-- ============================================================
-         10. CONTATO / ORÇAMENTO
+         11. CONTATO / ORÇAMENTO
          ============================================================ -->
-    <section class="section section--alt" id="contato">
+    <section class="section section--alt section--glow" id="contato">
       <div class="container">
         <header class="section__head reveal">
           <p class="eyebrow">Contato</p>
@@ -419,27 +504,27 @@
         </header>
 
         <div class="contact">
-          <!-- Formulário: ao enviar, abre o WhatsApp com a mensagem pronta (veja script.js) -->
+          <!-- Formulário com labels flutuantes e validação em tempo real.
+               Ao enviar, mostra a confirmação e abre o WhatsApp com a mensagem pronta (script.js) -->
           <form class="form reveal" id="quoteForm" novalidate>
             <div class="form__field">
+              <input type="text" id="nome" name="nome" autocomplete="name" required placeholder=" ">
               <label for="nome">Nome <span aria-hidden="true">*</span></label>
-              <input type="text" id="nome" name="nome" autocomplete="name" required>
               <small class="form__error" id="nome-erro" aria-live="polite"></small>
             </div>
             <div class="form__row">
               <div class="form__field">
+                <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel" placeholder="(27) 90000-0000" required>
                 <label for="telefone">Telefone / WhatsApp <span aria-hidden="true">*</span></label>
-                <input type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="(27) 90000-0000" required>
                 <small class="form__error" id="telefone-erro" aria-live="polite"></small>
               </div>
               <div class="form__field">
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="voce@exemplo.com">
                 <label for="email">E-mail</label>
-                <input type="email" id="email" name="email" autocomplete="email">
                 <small class="form__error" id="email-erro" aria-live="polite"></small>
               </div>
             </div>
-            <div class="form__field">
-              <label for="tipo">Tipo de cliente <span aria-hidden="true">*</span></label>
+            <div class="form__field form__field--select">
               <select id="tipo" name="tipo" required>
                 <option value="">Selecione…</option>
                 <option>MEI</option>
@@ -447,16 +532,31 @@
                 <option>Pessoa física</option>
                 <option>Abrir empresa</option>
               </select>
+              <label for="tipo">Tipo de cliente <span aria-hidden="true">*</span></label>
               <small class="form__error" id="tipo-erro" aria-live="polite"></small>
             </div>
             <div class="form__field">
-              <label for="mensagem">Mensagem</label>
               <textarea id="mensagem" name="mensagem" rows="4" placeholder="Conte brevemente como podemos ajudar"></textarea>
+              <label for="mensagem">Mensagem</label>
             </div>
-            <button type="submit" class="btn btn--gold btn--lg btn--block">
+            <button type="submit" class="btn btn--primary btn--lg btn--block magnetic">
               <i data-lucide="send" aria-hidden="true"></i> Enviar pelo WhatsApp
             </button>
             <p class="form__note">Ao enviar, você concorda com a nossa <a href="politica-de-privacidade.html">Política de Privacidade</a>. Seus dados são usados apenas para responder ao seu contato.</p>
+
+            <!-- Confirmação de envio (check desenhado) -->
+            <div class="form__success" id="formSuccess" role="status" hidden>
+              <svg class="check" viewBox="0 0 52 52" aria-hidden="true">
+                <circle class="check__circle" cx="26" cy="26" r="24" pathLength="1"/>
+                <path class="check__mark" d="M15 27.5l7.2 7.2L37.5 19" pathLength="1"/>
+              </svg>
+              <p class="form__success-title">Tudo certo!</p>
+              <p class="form__success-text">Estamos abrindo o WhatsApp com a sua mensagem pronta.</p>
+              <a class="btn btn--whatsapp" id="formSuccessLink" href="https://wa.me/5527999884683" target="_blank" rel="noopener">
+                <i data-lucide="message-circle" aria-hidden="true"></i> Abrir o WhatsApp
+              </a>
+              <button type="button" class="form__again" id="formAgain">Voltar ao formulário</button>
+            </div>
           </form>
 
           <!-- Informações de contato + mapa -->
@@ -487,6 +587,7 @@
                 <div><small>Horário de atendimento</small><span>[EDITAR] Segunda a sexta, das 8h às 18h</span></div>
               </li>
             </ul>
+            <!-- O mapa ganha um filtro escuro no modo escuro (variável --map-filter no style.css) -->
             <div class="map">
               <iframe
                 title="Mapa com a localização da Pittol Ronconi Contabilidade em Santa Teresa – ES"
@@ -500,13 +601,14 @@
   </main>
 
   <!-- ============================================================
-       11. RODAPÉ
+       12. RODAPÉ
        ============================================================ -->
   <footer class="footer">
     <div class="container footer__grid">
       <div class="footer__brand">
         <a href="#inicio" class="footer__logo" aria-label="Pittol Ronconi Contabilidade – voltar ao início">
-          <img src="assets/logo-original.svg" alt="Logo Pittol Ronconi Contabilidade" width="120" height="120" loading="lazy">
+          <img src="assets/logo-original.svg" alt="Logo Pittol Ronconi Contabilidade" class="logo-claro" width="120" height="120" loading="lazy">
+          <img src="assets/logo-dourado.svg" alt="Logo Pittol Ronconi Contabilidade" class="logo-escuro" width="120" height="120" loading="lazy">
         </a>
         <p>Contabilidade próxima e confiável para empresas, MEIs e pessoas físicas de Santa Teresa e região.</p>
         <a href="https://www.instagram.com/pittol_ronconi_contabilidade/" class="footer__social" target="_blank" rel="noopener" aria-label="Instagram @pittol_ronconi_contabilidade">
@@ -543,24 +645,34 @@
     </div>
   </footer>
 
-  <!-- Botão flutuante do WhatsApp (aparece em todas as telas) -->
-  <a href="https://wa.me/5527999884683?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento."
-     class="whatsapp-float" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.38 4 15c0 2.12.56 4.18 1.62 6L4 29l8.2-1.6A12.07 12.07 0 0 0 16.04 27C22.66 27 28 21.62 28 15S22.66 3 16.04 3Zm0 21.8c-1.8 0-3.56-.48-5.1-1.4l-.36-.22-4.86.95.98-4.72-.24-.38A9.72 9.72 0 0 1 6.3 15c0-5.38 4.37-9.76 9.74-9.76 5.36 0 9.72 4.38 9.72 9.76s-4.36 9.8-9.72 9.8Zm5.34-7.3c-.3-.14-1.74-.86-2-.96-.28-.1-.48-.14-.68.15-.2.3-.78.96-.96 1.16-.17.2-.35.22-.64.08-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.45.13-.6.13-.13.3-.34.44-.51.15-.17.2-.3.3-.49.1-.2.05-.37-.02-.51-.08-.15-.68-1.63-.93-2.24-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.51.07-.78.37-.27.3-1.02 1-1.02 2.44 0 1.43 1.05 2.82 1.2 3.02.14.2 2.06 3.15 5 4.42.7.3 1.25.48 1.67.62.7.22 1.34.19 1.85.12.56-.08 1.74-.71 1.99-1.4.24-.68.24-1.27.17-1.4-.07-.12-.27-.2-.57-.34Z"/></svg>
-  </a>
+  <!-- Botão flutuante do WhatsApp (pulso a cada 6s) + balão "Fale com a gente!" (após 8s, fechável) -->
+  <div class="wa">
+    <div class="wa__bubble" id="waBubble" hidden>
+      <a href="https://wa.me/5527999884683?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento."
+         class="wa__bubble-link" target="_blank" rel="noopener">Fale com a gente!</a>
+      <button type="button" class="wa__close" id="waBubbleClose" aria-label="Fechar mensagem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <a href="https://wa.me/5527999884683?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento."
+       class="whatsapp-float" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.38 4 15c0 2.12.56 4.18 1.62 6L4 29l8.2-1.6A12.07 12.07 0 0 0 16.04 27C22.66 27 28 21.62 28 15S22.66 3 16.04 3Zm0 21.8c-1.8 0-3.56-.48-5.1-1.4l-.36-.22-4.86.95.98-4.72-.24-.38A9.72 9.72 0 0 1 6.3 15c0-5.38 4.37-9.76 9.74-9.76 5.36 0 9.72 4.38 9.72 9.76s-4.36 9.8-9.72 9.8Zm5.34-7.3c-.3-.14-1.74-.86-2-.96-.28-.1-.48-.14-.68.15-.2.3-.78.96-.96 1.16-.17.2-.35.22-.64.08-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.45.13-.6.13-.13.3-.34.44-.51.15-.17.2-.3.3-.49.1-.2.05-.37-.02-.51-.08-.15-.68-1.63-.93-2.24-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.51.07-.78.37-.27.3-1.02 1-1.02 2.44 0 1.43 1.05 2.82 1.2 3.02.14.2 2.06 3.15 5 4.42.7.3 1.25.48 1.67.62.7.22 1.34.19 1.85.12.56-.08 1.74-.71 1.99-1.4.24-.68.24-1.27.17-1.4-.07-.12-.27-.2-.57-.34Z"/></svg>
+    </a>
+  </div>
 
   <!-- Aviso de cookies / LGPD -->
   <div class="cookie" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
     <p>Usamos cookies essenciais para o funcionamento do site e o mapa do Google para mostrar nossa localização. Saiba mais na nossa <a href="politica-de-privacidade.html">Política de Privacidade</a>.</p>
-    <button class="btn btn--gold" id="cookieAccept" type="button">Entendi</button>
+    <button class="btn btn--primary" id="cookieAccept" type="button">Entendi</button>
   </div>
 
-  <!-- Ícones Lucide (versão fixa) -->
+  <!-- Bibliotecas (versões fixas):
+       Lucide (ícones) · GSAP + SplitText + ScrollTrigger (animações) · Lenis (rolagem suave) -->
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
-  <!-- GSAP + plugins (versão fixa): animações de texto -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js" defer></script>
   <script src="script.js" defer></script>
   <script src="animacoes.js" defer></script>
 </body>
